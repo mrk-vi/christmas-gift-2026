@@ -26,8 +26,8 @@
 - [x] Public repo and GitHub Pages
 - [x] Reload always gets the latest files
 - [ ] Decide the final name (2026 or 2027)
-- [ ] Encrypt the real gift link
-- [ ] Publish the encrypted link
+- [x] Encrypt the real gift link
+- [x] Publish the encrypted link
 - [ ] Final scan with the real secret code
 - [ ] Print QR #1 (game link)
 - [ ] Print QR #2 (key), keep a copy
