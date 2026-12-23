@@ -2,13 +2,13 @@
 import { SEALED } from './gift-data.js';
 import { open, normalizeKey } from './crypto.js';
 import { readQr } from './qr.js';
-import { ICON_URL, DEVICE_URL, HERO_URL } from './art.js';
+import { GIFT_URL, QR_URL, DEVICE_URL, HERO_URL } from './art.js';
 import { play } from './audio.js';
 import { tr } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY_STORE = 'christmas-gift-key';
-let stream = null, timer = 0, ui = null; // ui: { screen, party, replay, language }
+let stream = null, timer = 0, ui = null, testing = false; // ui: { screen, party, replay, language, title }
 
 export function initUnlock(options) { ui = options; }
 
@@ -18,18 +18,22 @@ function stopCamera() {
   stream = null;
 }
 
+// Hidden shortcut for trying the scanner without playing: ignores a remembered key and never touches the save.
+export function testUnlock() { testing = true; showUnlock(); }
+const replay = () => { if (testing) { testing = false; ui.title(); } else ui.replay(); };
+
 export async function showUnlock() {
   stopCamera();
   let saved = null;
   try { saved = localStorage.getItem(KEY_STORE); } catch {}
-  if (saved) { // already unlocked on this phone: show the gift, without leaving the page
+  if (saved && !testing) { // already unlocked on this phone: show the gift, without leaving the page
     try { return reveal(await open(SEALED, saved), false); } catch {}
   }
   ui.screen(`<h1>${tr('won')}</h1>
-    <div class="icons"><img class="hero" alt="" src="${HERO_URL}"><img class="on device" alt="" src="${DEVICE_URL}"><img class="on" alt="" src="${ICON_URL.gift}"></div>
+    <div class="icons"><img class="hero" alt="" src="${HERO_URL}"><img class="on device" alt="" src="${DEVICE_URL}"><img class="on paper" alt="" src="${QR_URL}"></div>
     <p>${tr('wonText')}</p><button id="scan">${tr('scan')}</button>
     <div class="row"><button id="type" class="link">${tr('type')}</button><button id="replay" class="link">${tr('replay')}</button><button id="lang" class="link">${tr('language')}</button></div>`,
-  { scan: showScanner, type: () => showTyping(), replay: ui.replay, lang: () => { ui.language(); showUnlock(); } });
+  { scan: showScanner, type: () => showTyping(), replay, lang: () => { ui.language(); showUnlock(); } });
 }
 
 async function showScanner() {
@@ -89,9 +93,9 @@ async function tryKey(text) {
   let gift;
   try { gift = await open(SEALED, text); } catch { return false; }
   stopCamera();
-  try { localStorage.setItem(KEY_STORE, normalizeKey(text)); } catch {}
+  if (!testing) try { localStorage.setItem(KEY_STORE, normalizeKey(text)); } catch {}
   document.activeElement?.blur();
-  ui.screen(`<h2>${tr('opening')}</h2><img class="opening" alt="" src="${ICON_URL.gift}">`, {});
+  ui.screen(`<h2>${tr('opening')}</h2><img class="opening" alt="" src="${GIFT_URL}">`, {});
   play('charge');
   setTimeout(() => reveal(gift, true), 1500);
   return true;
@@ -108,7 +112,7 @@ function reveal(gift, leave) {
   ui.screen(`<h1>${tr('merry')}</h1><p id="message"></p><div id="code"></div>
     <button id="go">${tr('openGift')}</button>
     <div class="row"><button id="copy" class="link">${tr('copy')}</button><button id="replay" class="link">${tr('replay')}</button></div>
-    ${leave ? `<p class="small">${tr('leaving')}<br>${tr('leavingBack')}</p>` : ''}`, { go, copy, replay: ui.replay });
+    ${leave ? `<p class="small">${tr('leaving')}<br>${tr('leavingBack')}</p>` : ''}`, { go, copy, replay });
   $('message').textContent = gift.message; // decrypted text is never treated as HTML
   $('code').textContent = gift.code;
   if (leave) setTimeout(go, 1200);

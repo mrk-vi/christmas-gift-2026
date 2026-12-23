@@ -1,17 +1,17 @@
 import { LEVELS, SYMBOLS, TILE } from './levels.js';
 import { Game, BOSS } from './engine.js';
 import * as art from './art.js';
-import { initUnlock, showUnlock } from './unlock.js';
+import { initUnlock, showUnlock, testUnlock } from './unlock.js';
 import { tr, switchLanguage } from './i18n.js';
 import { play, unlockAudio, toggleMute, muted } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('game'), c = canvas.getContext('2d'), overlay = $('overlay');
 const icon = (k, on) => `<img alt="${k}" class="${on ? 'on' : ''}" src="${art.ICON_URL[k]}">`;
-const icons = (have) => `<div class="icons">${SYMBOLS.map((k) => icon(k, have(k))).join('')}</div>`;
+const icons = (have) => `<div class="puzzle">${SYMBOLS.map((k) => icon(k, have(k))).join('')}</div>`;
 
 // ---------- save data ----------
-const SAVE = 'christmas-gift-progress-v2';
+const SAVE = 'christmas-gift-progress-v3';
 let progress = { level: 0, symbols: [] };
 try {
   const s = JSON.parse(localStorage.getItem(SAVE));
@@ -137,6 +137,11 @@ function title() {
     <div class="row">${resume ? `<button id="again" class="link">${tr('startOver')}</button>` : ''}<button id="lang" class="link">${tr('language')}</button></div>
     <p class="small">${tr('tips')}</p>`,
   { go: () => startLevel(progress.level), lang: () => { switchLanguage(); title(); }, ...(resume && { again: reset }) });
+  let taps = [];
+  overlay.querySelector('.hero').addEventListener('pointerdown', () => { // seven quick taps on the goblin open the scanner page
+    taps = [...taps, performance.now()].filter((at) => performance.now() - at < 3500);
+    if (taps.length >= 7) { buzz(); unlockAudio(); play('symbol'); testUnlock(); }
+  });
 }
 function levelDone() {
   const next = progress.level + 1;
@@ -152,7 +157,7 @@ function finale() {
   showUnlock();
 }
 let party = 0; // frames of fireworks left
-initUnlock({ screen, party: () => { party = 420; }, replay: () => { party = 0; reset(); }, language: switchLanguage });
+initUnlock({ screen, party: () => { party = 420; }, replay: () => { party = 0; reset(); }, language: switchLanguage, title: () => { party = 0; title(); } });
 
 // ---------- game loop ----------
 function burst(x, y, color, n = 12) {
@@ -176,9 +181,9 @@ function handle(e) {
   if (e.type === 'symbol') {
     burst(e.x, e.y, art.COLORS[e.kind], 40); shake = 8; aura = 40;
     progress.symbols = [...game.collected]; save();
-    toast(tr(game.missing().length ? 'found' : 'foundOpen', tr(e.kind)));
+    toast(tr(game.missing().length ? 'found' : 'foundOpen', game.collected.size));
   }
-  if (e.type === 'locked' && t - lockedAt > 150) { lockedAt = t; toast(game.missing().length ? tr('sealed', game.missing().map((k) => tr(k)).join(', ')) : tr('sealedBoss')); }
+  if (e.type === 'locked' && t - lockedAt > 150) { lockedAt = t; toast(game.missing().length ? tr('sealed', game.missing().length) : tr('sealedBoss')); }
   if (['hurt', 'respawn', 'symbol', 'checkpoint', 'die', 'heart'].includes(e.type)) hud();
   if (e.type === 'exit') levelDone();
 }

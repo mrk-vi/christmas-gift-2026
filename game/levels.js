@@ -2,7 +2,8 @@
 // Levels are built with small helpers, so there are no ASCII maps to align by hand.
 export const TILE = 24;
 export const ROWS = 12;
-export const SYMBOLS = ['tree', 'star', 'bell', 'gift'];
+// the four torn pieces of the QR code: top left, top right, bottom left, bottom right
+export const SYMBOLS = ['qr1', 'qr2', 'qr3', 'qr4'];
 
 function build(id, name, width, theme, draw) {
   const grid = Array.from({ length: ROWS }, () => new Array(width).fill(' '));
@@ -43,9 +44,9 @@ export const LEVELS = [
     b.plat(33, 7, 3); b.flakes(33, 6, 3);
     b.ground(41, 58, 9);
     b.checkpoint(42, 8);
-    // tree at the top of a platform staircase
-    b.plat(45, 6, 3); b.plat(49, 4, 3); b.plat(53, 2, 3);
-    b.symbol('tree', 54, 1);
+    // piece 1 at the top of a platform staircase
+    b.plat(45, 6, 3); b.plat(49, 4, 3); b.plat(53, 3, 3);
+    b.symbol('qr1', 54, 2);
     b.flakes(46, 5); b.flakes(50, 3);
     b.walker(51, 8, 4);
     b.ground(62, 80);
@@ -53,10 +54,10 @@ export const LEVELS = [
     b.checkpoint(63, 9);
     b.spikes(68, 9, 2); b.flakes(68, 6, 2);
     b.walker(74, 9, 3);
-    // star above the chasm
+    // piece 2 above the chasm
     b.ground(88, 111);
     b.plat(82, 8, 2); b.plat(85, 6, 2);
-    b.symbol('star', 85, 3);
+    b.symbol('qr2', 85, 3);
     b.checkpoint(89, 9);
     b.block(94, 8, 2, 2); b.block(96, 7, 2, 3);
     b.walker(102, 9, 3); b.flakes(99, 8, 4);
@@ -74,9 +75,9 @@ export const LEVELS = [
     b.spikes(31, 9, 2);
     b.block(36, 8, 2, 4); b.block(40, 7, 2, 5); b.block(44, 6, 2, 6);
     b.flakes(36, 6, 2); b.flakes(40, 5, 2);
-    // bell on a peak, guarded by a flying enemy
-    b.plat(48, 4, 3); b.plat(52, 2, 4);
-    b.symbol('bell', 54, 1);
+    // piece 3 on a peak, guarded by a flying enemy
+    b.plat(48, 4, 3); b.plat(52, 3, 4);
+    b.symbol('qr3', 54, 2);
     b.flyer(50, 2, 2);
     b.ground(48, 66);
     b.checkpoint(49, 9);
@@ -85,10 +86,10 @@ export const LEVELS = [
     b.flakes(68, 7, 2); b.flakes(72, 5, 2); b.flakes(76, 7, 2);
     b.ground(80, 100);
     b.checkpoint(81, 9);
-    // gift above a spike tunnel: the roof is the safer route
+    // piece 4 above a spike tunnel: the roof is the safer route
     b.block(86, 6, 10, 1);
     b.spikes(88, 9); b.spikes(91, 9); b.spikes(94, 9);
-    b.symbol('gift', 91, 5);
+    b.symbol('qr4', 91, 5);
     b.flyer(97, 7, 2);
     b.plat(102, 8, 3); b.plat(107, 6, 3); b.flyer(106, 4, 3);
     b.ground(112, 133);

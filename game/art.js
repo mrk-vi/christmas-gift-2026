@@ -1,12 +1,13 @@
 // 16-bit style pixel art, all original. Sprites are text grids baked into small canvases.
 // One art pixel is 1.5 world units, so a 24-unit tile is 16 pixels wide.
 import { TILE, ROWS, SYMBOLS } from './levels.js';
+import { encodeQr } from './qr.js';
 
 export const UNIT = 1.5;
 export const AH = (ROWS * TILE) / UNIT; // 192 rows of pixels
 const T16 = 16;
 const INK = '#17102b';
-export const COLORS = { tree: '#4fdc84', star: '#ffcf56', bell: '#ff9d3c', gift: '#ff5b6e' };
+export const COLORS = { qr1: '#4fdc84', qr2: '#ffcf56', qr3: '#ff9d3c', qr4: '#ff5b6e' };
 
 const rnd = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -100,11 +101,24 @@ const BOSS_ART = {
 };
 const HEART = bake(['.RR...RR.', 'RHRR.RRRR', 'RHRRRRRRr', 'RRRRRRRRr', '.RRRRRRr.', '..RRRRr..', '...RRr...', '....r....']);
 const ITEMS = {
-  tree: bake(['.....Y.....', '....GGG....', '...GGGGg...', '....GGg....', '...GRGGg...', '..GGGGGGg..', '...GGGYg...', '..GYGGGGg..', '.GGGGRGGGg.', 'GGGGGGGGGgg', '....TTt....', '....TTt....']),
-  star: bake(['.....H.....', '.....Y.....', '....HYY....', '....HYY....', 'HHHHHYYYYYy', '.YYHHYYYYy.', '..YYYYYYy..', '..YYYYYYy..', '.YYYYyYYYy.', '.YYy...YYy.', 'YY.......Yy']),
-  bell: bake(['.....R.....', '....RYR....', '...HYYYy...', '..HYYYYYy..', '..HYYYYYy..', '..HYYYYYy..', '..HYYYYYy..', '.HYYYYYYYy.', 'HYYYYYYYYYy', 'yyyyyyyyyyy', '....YYy....', '....yyy....']),
   gift: bake(['..YY...YY..', '.Y..Y.Y..Y.', '..YYYYYYY..', 'RRRRHYYRRRr', 'RRRRHYYRRRr', 'rrrrryyrrrr', '.RRRHYYRRr.', '.RRRHYYRRr.', '.RRRHYYRRr.', '.RRRHYYRRr.', '.rrrryyrrr.']),
 };
+// The paper Bad Santa tore up. It is a real QR code, but only says "BUON NATALE!": the key is never in the game.
+const PAPER = (() => {
+  const m = encodeQr('BUON NATALE!'), n = m.length + 4;
+  return Array.from({ length: n }, (_, y) => Array.from({ length: n }, (_, x) => (m[y - 2]?.[x - 2] ? 'K' : 'W')).join(''));
+})();
+SYMBOLS.forEach((kind, i) => {
+  const half = 13, right = i % 2, low = i > 1, torn = (k) => Math.floor(rnd(k * 3 + i * 17) * 2.6); // ragged inner edges
+  const rows = PAPER.slice(low ? half : 0, low ? undefined : half).map((r) => [...(right ? r.slice(half) : r.slice(0, half))]);
+  rows.forEach((row, y) => row.forEach((_, x) => {
+    const dx = right ? x : row.length - 1 - x, dy = low ? y : rows.length - 1 - y;
+    if (dx < torn(y) || dy < torn(x + 40)) row[x] = '.';
+  }));
+  ITEMS[kind] = bake(rows.map((r) => r.join('')));
+});
+export const QR_URL = bake(PAPER).toDataURL();
+export const GIFT_URL = ITEMS.gift.toDataURL();
 const FLAKE = bake(['...W...', '.W.C.W.', '..CWC..', 'WCWWWCW', '..CWC..', '.W.C.W.', '...W...']);
 const lamp = (glass, core) => bake(['..TTT..', '.TTTTT.', `.${glass}${core}${core}${core}${glass}.`, `.${glass}${core}${core}${core}${glass}.`, `.${glass}${glass}${core}${glass}${glass}.`, '.TTTTT.', '...T...', '...T...', '...T...', '...T...', '..TTT..', '.ttttt.']);
 const LAMP = { on: lamp('Y', 'H'), off: lamp('b', 'K') };
