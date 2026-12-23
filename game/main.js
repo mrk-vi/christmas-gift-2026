@@ -45,7 +45,7 @@ const buzz = () => { try { navigator.vibrate?.(9); } catch {} }; // tiny key cli
 const input = { left: false, right: false, jump: false, fire: false };
 const releaseAll = () => { for (const k in input) input[k] = false; document.querySelectorAll('#controls .on').forEach((e) => e.classList.remove('on')); };
 addEventListener('blur', releaseAll);
-addEventListener('contextmenu', (e) => { if (!e.target.closest?.('textarea, #code')) e.preventDefault(); }); // keep paste and copy menus
+addEventListener('contextmenu', (e) => { if (!e.target.closest?.('textarea')) e.preventDefault(); }); // keep paste and copy menus
 // No browser zoom while playing: iOS ignores the viewport limits, so cancel the touches themselves.
 // Pointer events still fire. Menus keep their normal taps.
 for (const type of ['touchstart', 'touchmove', 'touchend']) {
@@ -157,7 +157,7 @@ function finale() {
   showUnlock();
 }
 let party = 0; // frames of fireworks left
-initUnlock({ screen, party: () => { party = 420; }, replay: () => { party = 0; reset(); }, title: () => { party = 0; title(); } });
+initUnlock({ screen, party: () => { party = 620; }, replay: () => { party = 0; reset(); }, title: () => { party = 0; title(); } });
 
 // ---------- game loop ----------
 function burst(x, y, color, n = 12) {

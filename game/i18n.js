@@ -23,8 +23,8 @@ const TEXT = {
     scanTitle: 'Codice segreto', camStarting: 'Accendo la fotocamera...', camPoint: 'Inquadra il codice segreto', camWrong: 'Questo non è il codice segreto. Provane un altro',
     camDenied: 'Permesso per la fotocamera negato. Scrivi la chiave.', camNone: 'Fotocamera non disponibile. Scrivi la chiave.',
     typeNote: 'Scrivi o incolla i 52 caratteri stampati sotto il codice segreto.', open: 'Sblocca il regalo', keyLength: 'La chiave ha 52 lettere e numeri. Ricontrollala.', keyWrong: 'Chiave sbagliata: il regalo resta chiuso!', key: 'Chiave',
-    opening: 'Regalo in apertura...', merry: 'Buon Natale!', leaving: 'Il regalo si sta aprendo in una nuova pagina...', leavingBack: 'Se torni qui, trovi ancora il codice e il link.',
-    openGift: 'Apri il regalo', copy: 'Copia il codice', copied: 'Copiato!', copyHold: 'Tieni premuto sul codice',
+    opening: 'Regalo in apertura...', merry: 'Buon Natale!',
+    openGift: 'Apri il regalo',
   },
   en: {
     title: "The Goblin's Gift",
@@ -49,8 +49,8 @@ const TEXT = {
     scanTitle: 'Secret code', camStarting: 'Starting the camera...', camPoint: 'Point the camera at the secret code', camWrong: 'That is not the secret code. Try another one',
     camDenied: 'Camera access was denied. Type the key instead.', camNone: 'The camera is not available. Type the key instead.',
     typeNote: 'Type or paste the 52 characters printed under the secret code.', open: 'Unlock the gift', keyLength: 'The key has 52 letters and numbers. Check it again.', keyWrong: 'Wrong key: the gift stays locked!', key: 'Key',
-    opening: 'Opening the gift...', merry: 'Merry Christmas!', leaving: 'Your gift is opening in a new page...', leavingBack: 'Come back here to find the code and the link again.',
-    openGift: 'Open the gift', copy: 'Copy code', copied: 'Copied!', copyHold: 'Press and hold the code',
+    opening: 'Opening the gift...', merry: 'Merry Christmas!',
+    openGift: 'Open the gift',
   },
 };
 export const LANGUAGES = Object.keys(TEXT);

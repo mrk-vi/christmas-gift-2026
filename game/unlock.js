@@ -101,19 +101,22 @@ async function tryKey(text) {
   return true;
 }
 
-// The page stays useful behind the redirect: coming back shows the code and the link again.
+// Celebrates while the button counts down, then leaves by itself. The button is the way out
+// if the automatic jump does not work, or when coming back to this page later.
+const WAIT = 10;
 function reveal(gift, leave) {
   const go = () => location.assign(gift.url);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(gift.code); $('copy').textContent = tr('copied'); }
-    catch { getSelection().selectAllChildren($('code')); $('copy').textContent = tr('copyHold'); }
-  };
   ui.party(); play('bossdown');
-  ui.screen(`<h1>${tr('merry')}</h1><p id="message"></p><div id="code"></div>
-    <button id="go">${tr('openGift')}</button>
-    <div class="row"><button id="copy" class="link">${tr('copy')}</button><button id="replay" class="link">${tr('replay')}</button></div>
-    ${leave ? `<p class="small">${tr('leaving')}<br>${tr('leavingBack')}</p>` : ''}`, { go, copy, replay });
+  ui.screen(`<h1>${tr('merry')}</h1><img class="present" alt="" src="${GIFT_URL}"><p id="message"></p><button id="go">${tr('openGift')}</button>`, { go });
   $('message').textContent = gift.message; // decrypted text is never treated as HTML
-  $('code').textContent = gift.code;
-  if (leave) setTimeout(go, 1200);
+  if (!leave) return;
+  const button = $('go');
+  let left = WAIT;
+  const tick = () => {
+    if (!button.isConnected) return;
+    button.disabled = left > 0;
+    button.textContent = left ? `${tr('openGift')} (${left})` : tr('openGift');
+    if (left-- > 0) setTimeout(tick, 1000); else go();
+  };
+  tick();
 }
