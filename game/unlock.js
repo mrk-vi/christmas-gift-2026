@@ -103,7 +103,7 @@ async function tryKey(text) {
 
 // Celebrates while the button counts down, then leaves by itself. The button is the way out
 // if the automatic jump does not work, or when coming back to this page later.
-const WAIT = 10;
+const WAIT = 5;
 function reveal(gift, leave) {
   const go = () => location.assign(gift.url);
   ui.party(); play('bossdown');

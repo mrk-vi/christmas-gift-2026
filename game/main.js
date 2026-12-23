@@ -157,7 +157,7 @@ function finale() {
   showUnlock();
 }
 let party = 0; // frames of fireworks left
-initUnlock({ screen, party: () => { party = 620; }, replay: () => { party = 0; reset(); }, title: () => { party = 0; title(); } });
+initUnlock({ screen, party: () => { party = 420; }, replay: () => { party = 0; reset(); }, title: () => { party = 0; title(); } });
 
 // ---------- game loop ----------
 function burst(x, y, color, n = 12) {
