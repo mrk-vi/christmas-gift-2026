@@ -30,8 +30,8 @@
 - [ ] Scan test on a real phone
 
 ## 4. Release
-- [ ] Check the repo for secrets
-- [ ] Public repo and GitHub Pages
+- [x] Check the repo for secrets
+- [x] Public repo and GitHub Pages
 - [ ] Test on iPhone and Android
 - [ ] Encrypt the real code
 - [ ] Print QR #1 (game link)
