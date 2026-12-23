@@ -28,7 +28,7 @@
 - [x] Final name: christmas-gift-2026
 - [x] Encrypt the real gift link
 - [x] Publish the encrypted link
-- [ ] Final scan with the real secret code
+- [x] Final scan with the real secret code
 - [x] Card with both QR codes (PDF)
-- [ ] Print and fold the card, back up the key
-- [ ] Final test with the printed QRs
+- [x] Print and fold the card
+- [x] Final test with the printed QRs
