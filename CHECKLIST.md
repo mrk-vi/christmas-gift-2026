@@ -29,6 +29,6 @@
 - [x] Encrypt the real gift link
 - [x] Publish the encrypted link
 - [ ] Final scan with the real secret code
-- [ ] Print QR #1 (game link)
-- [ ] Print QR #2 (key), keep a copy
+- [x] Card with both QR codes (PDF)
+- [ ] Print and fold the card, back up the key
 - [ ] Final test with the printed QRs
