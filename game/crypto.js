@@ -26,7 +26,7 @@ async function aesKey(text, use) {
 export async function seal(gift, key) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   // padded, so the length of the secret does not show
-  const plain = new TextEncoder().encode(JSON.stringify(gift).padEnd(512));
+  const plain = new TextEncoder().encode(JSON.stringify(gift).padEnd(1024));
   const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: CONTEXT, tagLength: 128 }, await aesKey(key, 'encrypt'), plain);
   return { iv: b64(iv), data: b64(new Uint8Array(data)) };
 }

@@ -1,4 +1,4 @@
-@font-face { font-family: Pixel; src: url(fonts/goblin.ttf?v=fb2ef898b4) format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Pixel; src: url(fonts/goblin.ttf?v=a635f21c8e) format('truetype'); font-weight: 100 900; font-display: swap; }
 :root { --ink: #17102b; --night: #100e20; --panel: #1b1632f2; --line: #574974; --cream: #fff9eb; --gold: #ffcf56; --rust: #c4582a; }
 * { box-sizing: border-box; margin: 0; border-radius: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--night); color: var(--cream);
