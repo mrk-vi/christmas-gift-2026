@@ -9,10 +9,10 @@
 - [x] Engine: run, double jump, camera
 - [x] On-screen console keys, the only input
 - [x] Original hero: grumpy green goblin
-- [x] Level 1: QR pieces 1 and 2
-- [x] Level 2: QR pieces 3 and 4
+- [x] Level 1: letter pieces 1 and 2
+- [x] Level 2: letter pieces 3 and 4
 - [x] Level 3: Bad Santa boss fight
-- [x] Portal locked without the QR pieces
+- [x] Portal locked without the letter pieces
 - [x] START button: pause and help
 - [x] Enemies, checkpoints, no game over
 - [x] Retro pixel-art look

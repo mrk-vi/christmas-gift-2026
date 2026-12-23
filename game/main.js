@@ -11,7 +11,7 @@ const icon = (k, on) => `<img alt="${k}" class="${on ? 'on' : ''}" src="${art.IC
 const icons = (have) => `<div class="puzzle">${SYMBOLS.map((k) => icon(k, have(k))).join('')}</div>`;
 
 // ---------- save data ----------
-const SAVE = 'christmas-gift-progress-v3';
+const SAVE = 'christmas-gift-progress-v4';
 let progress = { level: 0, symbols: [] };
 try {
   const s = JSON.parse(localStorage.getItem(SAVE));
@@ -134,9 +134,9 @@ function title() {
   screen(`<h1>${tr('title')}</h1>
     <div class="icons"><img class="hero" alt="" src="${art.HERO_URL}">${SYMBOLS.map((k) => icon(k, true)).join('')}</div><p>${tr('intro')}</p>
     <button id="go">${tr(resume ? 'continue' : 'start')}</button>
-    <div class="row">${resume ? `<button id="again" class="link">${tr('startOver')}</button>` : ''}<button id="lang" class="link">${tr('language')}</button></div>
+    ${resume ? `<button id="again" class="link">${tr('startOver')}</button>` : ''}
     <p class="small">${tr('tips')}</p>`,
-  { go: () => startLevel(progress.level), lang: () => { switchLanguage(); title(); }, ...(resume && { again: reset }) });
+  { go: () => startLevel(progress.level), ...(resume && { again: reset }) });
   let taps = [];
   overlay.querySelector('.hero').addEventListener('pointerdown', () => { // seven quick taps on the goblin open the scanner page
     taps = [...taps, performance.now()].filter((at) => performance.now() - at < 3500);
@@ -147,7 +147,7 @@ function levelDone() {
   const next = progress.level + 1;
   game = null;
   if (LEVELS[next]?.boss) {
-    screen(`<h1>${tr('allSymbols')}</h1>${icons(() => true)}<p>${tr('bossIntro')}</p><button id="go">${tr('face')}</button>`, { go: () => startLevel(next) });
+    screen(`<h1>${tr('allSymbols')}</h1><div class="letter">${tr('letter')}</div><p>${tr('bossIntro')}</p><button id="go">${tr('face')}</button>`, { go: () => startLevel(next) });
   } else if (LEVELS[next]) {
     screen(`<h1>${tr('levelDone')}</h1>${icons((k) => progress.symbols.includes(k))}<p>${tr('twoToGo')}</p><button id="go">${tr('next')}</button>`, { go: () => startLevel(next) });
   } else finale();
@@ -157,19 +157,20 @@ function finale() {
   showUnlock();
 }
 let party = 0; // frames of fireworks left
-initUnlock({ screen, party: () => { party = 420; }, replay: () => { party = 0; reset(); }, language: switchLanguage, title: () => { party = 0; title(); } });
+initUnlock({ screen, party: () => { party = 420; }, replay: () => { party = 0; reset(); }, title: () => { party = 0; title(); } });
 
 // ---------- game loop ----------
 function burst(x, y, color, n = 12) {
   for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = 1 + Math.random() * 3; particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 30, color }); }
 }
+const shatter = (x, y) => { for (const color of art.BAUBLE_COLORS) burst(x, y, color, 3); }; // a bauble in pieces
 function handle(e) {
   play(e.type);
   const p = game.p;
   if (e.type === 'double') { aura = 22; burst(p.x + 7, p.y + 22, '#7ff0ff', 8); }
   if (e.type === 'fire') firing = 12;
-  if (e.type === 'kill') burst(e.x, e.y, '#fff', 16);
-  if (e.type === 'puff') burst(e.x, e.y, '#8fe3ff', 5);
+  if (['kill', 'puff', 'bosshit'].includes(e.type)) shatter(e.x, e.y);
+  if (e.type === 'kill') burst(e.x, e.y, '#fff', 12);
   if (e.type === 'flake') burst(e.x, e.y, '#fff', 5);
   if (e.type === 'hurt') shake = 12;
   if (e.type === 'bosshit') { burst(e.x, e.y, '#ffcf56', 10); shake = 4; }

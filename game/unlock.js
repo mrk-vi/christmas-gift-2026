@@ -2,13 +2,13 @@
 import { SEALED } from './gift-data.js';
 import { open, normalizeKey } from './crypto.js';
 import { readQr } from './qr.js';
-import { GIFT_URL, QR_URL, DEVICE_URL, HERO_URL } from './art.js';
+import { GIFT_URL, LETTER_URL, DEVICE_URL, HERO_URL } from './art.js';
 import { play } from './audio.js';
 import { tr } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY_STORE = 'christmas-gift-key';
-let stream = null, timer = 0, ui = null, testing = false; // ui: { screen, party, replay, language, title }
+let stream = null, timer = 0, ui = null, testing = false; // ui: { screen, party, replay, title }
 
 export function initUnlock(options) { ui = options; }
 
@@ -30,10 +30,10 @@ export async function showUnlock() {
     try { return reveal(await open(SEALED, saved), false); } catch {}
   }
   ui.screen(`<h1>${tr('won')}</h1>
-    <div class="icons"><img class="hero" alt="" src="${HERO_URL}"><img class="on device" alt="" src="${DEVICE_URL}"><img class="on paper" alt="" src="${QR_URL}"></div>
+    <div class="icons"><img class="hero" alt="" src="${HERO_URL}"><img class="on device" alt="" src="${DEVICE_URL}"><img class="on paper" alt="" src="${LETTER_URL}"></div>
     <p>${tr('wonText')}</p><button id="scan">${tr('scan')}</button>
-    <div class="row"><button id="type" class="link">${tr('type')}</button><button id="replay" class="link">${tr('replay')}</button><button id="lang" class="link">${tr('language')}</button></div>`,
-  { scan: showScanner, type: () => showTyping(), replay, lang: () => { ui.language(); showUnlock(); } });
+    <div class="row"><button id="type" class="link">${tr('type')}</button><button id="replay" class="link">${tr('replay')}</button></div>`,
+  { scan: showScanner, type: () => showTyping(), replay });
 }
 
 async function showScanner() {

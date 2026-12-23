@@ -52,6 +52,6 @@ test('the portal stays closed without the symbols and opens with all of them', (
   const L = LEVELS[0];
   const run = (have) => { const g = new Game(L, have); g.p = makePlayer(L.exit.x, L.exit.y); g.step({}); return g.done; };
   assert.equal(run([]), false);
-  assert.equal(run(['qr1']), false);
-  assert.equal(run(['qr1', 'qr2']), true);
+  assert.equal(run(['note1']), false);
+  assert.equal(run(['note1', 'note2']), true);
 });

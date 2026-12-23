@@ -21,7 +21,8 @@ const arp = (notes, step = 0.09) => notes.forEach((n, i) => tone(n, n, 0.22, 'tr
 const SOUNDS = {
   jump: () => tone(260, 520, 0.13),
   double: () => tone(420, 980, 0.18, 'sawtooth', 0.04),
-  fire: () => tone(900, 180, 0.2, 'sawtooth', 0.05),
+  fire: () => tone(520, 760, 0.1, 'triangle', 0.1),
+  puff: () => { tone(2600, 1400, 0.07, 'triangle', 0.06); tone(3200, 1900, 0.09, 'triangle', 0.05, 0.05); }, // breaking glass
   kill: () => tone(320, 60, 0.22),
   hurt: () => tone(200, 80, 0.25, 'sawtooth', 0.07),
   die: () => tone(400, 50, 0.6, 'triangle', 0.12),

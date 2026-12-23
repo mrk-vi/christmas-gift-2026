@@ -1,13 +1,12 @@
 // 16-bit style pixel art, all original. Sprites are text grids baked into small canvases.
 // One art pixel is 1.5 world units, so a 24-unit tile is 16 pixels wide.
 import { TILE, ROWS, SYMBOLS } from './levels.js';
-import { encodeQr } from './qr.js';
 
 export const UNIT = 1.5;
 export const AH = (ROWS * TILE) / UNIT; // 192 rows of pixels
 const T16 = 16;
 const INK = '#17102b';
-export const COLORS = { qr1: '#4fdc84', qr2: '#ffcf56', qr3: '#ff9d3c', qr4: '#ff5b6e' };
+export const COLORS = { note1: '#4fdc84', note2: '#ffcf56', note3: '#ff9d3c', note4: '#ff5b6e' };
 
 const rnd = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -103,11 +102,16 @@ const HEART = bake(['.RR...RR.', 'RHRR.RRRR', 'RHRRRRRRr', 'RRRRRRRRr', '.RRRRRR
 const ITEMS = {
   gift: bake(['..YY...YY..', '.Y..Y.Y..Y.', '..YYYYYYY..', 'RRRRHYYRRRr', 'RRRRHYYRRRr', 'rrrrryyrrrr', '.RRRHYYRRr.', '.RRRHYYRRr.', '.RRRHYYRRr.', '.RRRHYYRRr.', '.rrrryyrrr.']),
 };
-// The paper Bad Santa tore up. It is a real QR code, but only says "BUON NATALE!": the key is never in the game.
-const PAPER = (() => {
-  const m = encodeQr('BUON NATALE!'), n = m.length + 4;
-  return Array.from({ length: n }, (_, y) => Array.from({ length: n }, (_, x) => (m[y - 2]?.[x - 2] ? 'K' : 'W')).join(''));
-})();
+// The letter that came with the gift, torn up by Bad Santa: handwriting, a sprig of holly and a heart.
+const PAPER = Array.from({ length: 26 }, (_, y) => Array.from({ length: 26 }, (_, x) => {
+  const heart = ['.R.R.', 'RRRRR', 'RRRRR', '.RRR.', '..R..'][y - 19]?.[x - 18], holly = ['.GG.GG', 'GgGRGg', '.gRRg.', '..R...'][y - 2]?.[x - 18];
+  if (heart === 'R') return 'R';
+  if (holly && holly !== '.') return holly;
+  if (y === 4 && x > 2 && x < 14) return x === 7 ? 'W' : 'P';
+  if (y === 5 && [3, 6, 9, 12].includes(x)) return 'P';
+  if ([8, 11, 15, 18, 21].includes(y) && x > 2 && x < (y > 17 ? 15 : 23)) return rnd(x * 5 + y) < 0.2 ? 'W' : 'b';
+  return x === 0 || y === 0 || x === 25 || y === 25 ? 'w' : 'W';
+}).join(''));
 SYMBOLS.forEach((kind, i) => {
   const half = 13, right = i % 2, low = i > 1, torn = (k) => Math.floor(rnd(k * 3 + i * 17) * 2.6); // ragged inner edges
   const rows = PAPER.slice(low ? half : 0, low ? undefined : half).map((r) => [...(right ? r.slice(half) : r.slice(0, half))]);
@@ -117,7 +121,10 @@ SYMBOLS.forEach((kind, i) => {
   }));
   ITEMS[kind] = bake(rows.map((r) => r.join('')));
 });
-export const QR_URL = bake(PAPER).toDataURL();
+export const LETTER_URL = bake(PAPER).toDataURL();
+// stolen Christmas baubles, the goblin's ammunition
+const BAUBLES = ['Rr', 'Bb', 'Yy', 'Pp', 'Vv'].map(([X, x]) => bake(['...s...', '..sWs..', '.XWXXx.', 'XWXXXXx', 'HHHHHHH', 'XXXXXxx', '.XXxxx.', '..xxx..'].map((r) => r.replaceAll('X', X).replaceAll('x', x))));
+export const BAUBLE_COLORS = ['#e8433f', '#5a86f2', '#ffcf56', '#a45cf0', '#35c2b0', '#fff9eb'];
 export const GIFT_URL = ITEMS.gift.toDataURL();
 const FLAKE = bake(['...W...', '.W.C.W.', '..CWC..', 'WCWWWCW', '..CWC..', '.W.C.W.', '...W...']);
 const lamp = (glass, core) => bake(['..TTT..', '.TTTTT.', `.${glass}${core}${core}${core}${glass}.`, `.${glass}${core}${core}${core}${glass}.`, `.${glass}${glass}${core}${glass}${glass}.`, '.TTTTT.', '...T...', '...T...', '...T...', '...T...', '..TTT..', '.ttttt.']);
@@ -347,9 +354,8 @@ export function drawBossBar(b, max, w) {
 export function drawThrown(q) { centered(ITEMS.gift, q.x, q.y); }
 export function drawHeart(x, y, t) { centered(HEART, x, y, Math.round(Math.sin(t * 0.07) * 2)); }
 export function drawShot(s, t) {
-  const x = px(s.x), y = px(s.y);
-  for (let i = 1; i < 5; i++) if ((t + i) % 2) rect(x - s.dir * (i * 3 + 2), y - 1 + (i % 3), 3, 1, i < 3 ? '#8fe3ff' : '#3b7fd0');
-  rect(x - 4, y - 2, 8, 5, '#3b7fd0'); rect(x - 2, y - 4, 5, 9, '#3b7fd0'); rect(x - 3, y - 2, 6, 5, '#8fe3ff'); rect(x - 1, y - 1, 3, 3, '#ffffff');
+  for (let i = 1; i < 4; i++) if ((t + i) % 3) rect(px(s.x) - s.dir * (5 + i * 3), px(s.y) + ((i * 3 + (t >> 1)) % 5) - 2, 1, 1, i % 2 ? '#fff5bb' : '#ffcf56'); // glitter
+  centered(BAUBLES[s.kind % BAUBLES.length], s.x, s.y);
 }
 export function drawHero(p, t, { inv = 0, firing = false, aura = 0 } = {}) {
   if (inv && (t >> 2) % 2) return;

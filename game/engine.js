@@ -99,6 +99,7 @@ export class Game {
     this.flakeCount = 0;
     this.spawn = level.start;
     this.time = 0;
+    this.thrown = 0;
     this.boss = level.boss && { hp: BOSS.hp, attacks: 0, heart: false };
     this.pickups = [];
     this.done = false;
@@ -202,7 +203,7 @@ export class Game {
 
     if (input.fire && !this.cooldown) {
       this.cooldown = 22;
-      this.shots.push({ x: p.x + PW / 2 + p.dir * 10, y: p.y + 11, dir: p.dir, life: 55 });
+      this.shots.push({ x: p.x + PW / 2 + p.dir * 10, y: p.y + 11, dir: p.dir, life: 55, kind: this.thrown++ });
       ev.push({ type: 'fire' });
     }
     for (const s of this.shots) {
