@@ -25,7 +25,7 @@ function checkLink(text) {
   if (link?.protocol !== 'https:') throw new Error('That is not a complete https:// link.');
   return link;
 }
-const DEFAULT_URL = 'https://mrk-vi.github.io/christmas-gift-2027/';
+const DEFAULT_URL = 'https://mrk-vi.github.io/christmas-gift-2026/';
 const DEFAULT_MESSAGE = 'Te lo sei meritato! Ecco il tuo regalo.';
 
 export function qrSvg(text) {

@@ -25,7 +25,7 @@
 ## 4. Release
 - [x] Public repo and GitHub Pages
 - [x] Reload always gets the latest files
-- [ ] Decide the final name (2026 or 2027)
+- [x] Final name: christmas-gift-2026
 - [x] Encrypt the real gift link
 - [x] Publish the encrypted link
 - [ ] Final scan with the real secret code
