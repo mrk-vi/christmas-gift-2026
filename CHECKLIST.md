@@ -26,6 +26,8 @@
 - [x] Final animation, code, Copy button
 - [x] Local script: encrypt, key, QR #2
 - [x] Full test with a fake code
+- [x] Italian (default) and English
+- [x] Key unlocks the redeem link and opens it
 - [x] Zero dependencies: own QR and font
 - [ ] Scan test on a real phone
 

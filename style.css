@@ -84,6 +84,7 @@ canvas { position: fixed; left: 0; top: 0; display: block; touch-action: none; }
 #overlay button.link { color: var(--cream); background: #51448c; box-shadow: inset 0 2px 0 #8576cf, inset 0 -4px 0 #30284a; font-size: 15px; padding: 6px 18px 9px; }
 .icons { display: flex; gap: 14px; align-items: flex-end; }
 .icons img { width: 39px; height: 42px; object-fit: contain; }
+.icons .device { width: 52px; height: 68px; }
 .icons .hero { width: 72px; height: 92px; margin-right: 8px; }
 #overlay form { display: grid; gap: 12px; justify-items: center; width: 100%; }
 #overlay textarea { width: min(100%, 440px); padding: 12px 10px; border: 4px solid var(--line); background: #0b0a16; color: #8cf5cf; font: 700 18px ui-monospace, Menlo, Consolas, monospace;
@@ -104,3 +105,22 @@ canvas { position: fixed; left: 0; top: 0; display: block; touch-action: none; }
 @keyframes pop { from { opacity: 0; translate: 0 -18px; } }
 @media (max-width: 345px) { #overlay .help { font-size: 15px; gap: 4px 10px; padding: 8px 10px; } #overlay .row { gap: 6px; } #overlay .row button { padding: 5px 9px 8px; } }
 @media (max-height: 430px) { #overlay .help { font-size: 15px; gap: 2px 14px; padding: 6px 14px; } #overlay h2 { font-size: 26px; } #overlay .card.wide { max-width: 700px; } #overlay .wide button { font-size: 18px; padding: 5px 26px 9px; } #overlay h1 { font-size: 42px; } #overlay .card { gap: 8px; } .icons .hero { width: 54px; height: 69px; } #overlay p { font-size: 16px; } }
+/* tight screens: every menu must fit without scrolling */
+@media (max-height: 430px) {
+  #overlay { padding: 8px 12px; }
+  #overlay .card { gap: 6px; }
+  #overlay h1 { font-size: 34px; }
+  #overlay p { font-size: 15px; line-height: 1.2; padding: 5px 12px; }
+  #overlay p.small { font-size: 13px; }
+  #overlay button:not(.link) { font-size: 20px; padding: 5px 30px 9px; }
+  .icons .hero { width: 45px; height: 58px; } .icons .device { width: 40px; height: 52px; } .icons img { width: 33px; height: 36px; }
+}
+@media (max-height: 350px) {
+  #overlay .help { font-size: 13px; line-height: 1.15; }
+  #overlay .icons { display: none; }
+}
+@media (max-width: 345px) {
+  #overlay h1 { font-size: 32px; }
+  #overlay p { font-size: 15px; } #overlay p.small { font-size: 12px; }
+  .icons { gap: 10px; } .icons .hero { width: 48px; height: 62px; }
+}

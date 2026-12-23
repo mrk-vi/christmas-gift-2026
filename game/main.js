@@ -2,11 +2,11 @@ import { LEVELS, SYMBOLS, TILE } from './levels.js';
 import { Game, BOSS } from './engine.js';
 import * as art from './art.js';
 import { initUnlock, showUnlock } from './unlock.js';
+import { tr, switchLanguage } from './i18n.js';
 import { play, unlockAudio, toggleMute, muted } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('game'), c = canvas.getContext('2d'), overlay = $('overlay');
-const NAME = { tree: '🎄 tree', star: '⭐ star', bell: '🔔 bell', gift: '🎁 gift' };
 const icon = (k, on) => `<img alt="${k}" class="${on ? 'on' : ''}" src="${art.ICON_URL[k]}">`;
 const icons = (have) => `<div class="icons">${SYMBOLS.map((k) => icon(k, have(k))).join('')}</div>`;
 
@@ -109,23 +109,18 @@ function startLevel(i) {
   particles = []; hinted = new Set(); cam = clampCam(-999); paused = false; overlay.innerHTML = '';
   $('hud').hidden = false;
   $('controls').hidden = false;
-  hud(); toast(scene.boss ? 'BAD SANTA: That gift is MINE, goblin!' : `Level ${i + 1}: ${scene.name}`);
+  hud(); toast(scene.boss ? tr('bossTaunt') : `${tr('level')} ${i + 1}: ${tr(scene.name)}`);
 }
 function help() {
   paused = true;
   const row = (key, text) => `<b>${key}</b><span>${text}</span>`;
-  screen(`<h2>Help</h2><div class="help">
-    ${row('◀ ▶', 'Move')}
-    ${row('A', 'Jump. Press again in mid-air for a double jump')}
-    ${row('B', 'Throw energy')}
-    ${row('Enemies', 'Hit them with energy or jump on their heads')}
-    ${row('Lanterns', 'Checkpoints: they restore your hearts')}
-    ${row('Portal', scene.boss ? 'Opens when Bad Santa is beaten' : 'Opens when you have both symbols of the level')}
-    ${scene.boss ? row('Bad Santa', 'A "!" means an attack is coming. Jump over his charge, then strike while he is dizzy') : ''}
-    </div><button id="go">Resume</button><div class="row"><button id="sound" class="link"></button><button id="again" class="link">Restart level</button></div>`,
-  { go: resume, again: () => startLevel(progress.level), sound: () => { toggleMute(); label(); play('flake'); } });
-  const label = () => { $('sound').textContent = `Sound: ${muted ? 'off' : 'on'}`; };
-  label();
+  screen(`<h2>${tr('menu')}</h2><div class="help">
+    ${row('◀ ▶', tr('move'))}${row('A', tr('jump'))}${row('B', tr('fire'))}
+    ${row(tr('enemies'), tr('enemiesHelp'))}${row(tr('lanterns'), tr('lanternsHelp'))}
+    ${row(tr('portal'), tr(scene.boss ? 'portalBoss' : 'portalHelp'))}${scene.boss ? row('Bad Santa', tr('bossHelp')) : ''}
+    </div><button id="go">${tr('resume')}</button>
+    <div class="row"><button id="sound" class="link">${tr('sound', tr(muted ? 'off' : 'on'))}</button><button id="lang" class="link">${tr('language')}</button><button id="again" class="link">${tr('restart')}</button></div>`,
+  { go: resume, again: () => startLevel(progress.level), sound: () => { toggleMute(); play('flake'); help(); }, lang: () => { switchLanguage(); help(); } });
   overlay.firstChild.classList.add('wide');
 }
 function resume() {
@@ -136,20 +131,20 @@ function reset() { progress = { level: 0, symbols: [] }; save(); startLevel(0); 
 
 function title() {
   const resume = progress.level > 0 || progress.symbols.length;
-  screen(`<h1>The Grumpy Goblin's Gift</h1>
-    <div class="icons"><img class="hero" alt="" src="${art.HERO_URL}">${SYMBOLS.map((k) => icon(k, true)).join('')}</div><p>The grumpiest goblin on the mountain sealed away a Christmas gift. Now he regrets it. Help him gather the four symbols and awaken the key.</p>
-    <button id="go">${resume ? 'Continue' : 'Start'}</button>
-    ${resume ? '<button id="again" class="link">Start over</button>' : ''}
-    <p class="small">A to jump, B to throw energy, START for help.<br>Turn your phone sideways for a wider view.</p>`,
-  { go: () => startLevel(progress.level), ...(resume && { again: reset }) });
+  screen(`<h1>${tr('title')}</h1>
+    <div class="icons"><img class="hero" alt="" src="${art.HERO_URL}">${SYMBOLS.map((k) => icon(k, true)).join('')}</div><p>${tr('intro')}</p>
+    <button id="go">${tr(resume ? 'continue' : 'start')}</button>
+    <div class="row">${resume ? `<button id="again" class="link">${tr('startOver')}</button>` : ''}<button id="lang" class="link">${tr('language')}</button></div>
+    <p class="small">${tr('tips')}</p>`,
+  { go: () => startLevel(progress.level), lang: () => { switchLanguage(); title(); }, ...(resume && { again: reset }) });
 }
 function levelDone() {
   const next = progress.level + 1;
   game = null;
   if (LEVELS[next]?.boss) {
-    screen(`<h1>All four symbols!</h1>${icons(() => true)}<p>But someone wants that gift for himself. Jump over his charge, dodge the parcels, then strike.</p><button id="go">Face him</button>`, { go: () => startLevel(next) });
+    screen(`<h1>${tr('allSymbols')}</h1>${icons(() => true)}<p>${tr('bossIntro')}</p><button id="go">${tr('face')}</button>`, { go: () => startLevel(next) });
   } else if (LEVELS[next]) {
-    screen(`<h1>Level complete!</h1>${icons((k) => progress.symbols.includes(k))}<p>Two symbols to go.</p><button id="go">Next</button>`, { go: () => startLevel(next) });
+    screen(`<h1>${tr('levelDone')}</h1>${icons((k) => progress.symbols.includes(k))}<p>${tr('twoToGo')}</p><button id="go">${tr('next')}</button>`, { go: () => startLevel(next) });
   } else finale();
 }
 function finale() {
@@ -157,7 +152,7 @@ function finale() {
   showUnlock();
 }
 let party = 0; // frames of fireworks left
-initUnlock({ screen, party: () => { party = 420; }, replay: () => { party = 0; reset(); } });
+initUnlock({ screen, party: () => { party = 420; }, replay: () => { party = 0; reset(); }, language: switchLanguage });
 
 // ---------- game loop ----------
 function burst(x, y, color, n = 12) {
@@ -175,15 +170,15 @@ function handle(e) {
   if (e.type === 'bosshit') { burst(e.x, e.y, '#ffcf56', 10); shake = 4; }
   if (e.type === 'burst') burst(e.x, e.y, '#ff5b6e', 10);
   if (e.type === 'crash') shake = 18;
-  if (e.type === 'heart') { aura = 25; toast('Health restored', 1400); }
-  if (e.type === 'bossdown') { burst(e.x, e.y, '#fff5bb', 60); shake = 25; toast('SANTA: Fine, you win. Merry Christmas! The portal is open', 5000); }
-  if (e.type === 'checkpoint') toast('Checkpoint reached', 1500);
+  if (e.type === 'heart') { aura = 25; toast(tr('heart'), 1400); }
+  if (e.type === 'bossdown') { burst(e.x, e.y, '#fff5bb', 60); shake = 25; toast(tr('bossBeaten'), 5000); }
+  if (e.type === 'checkpoint') toast(tr('checkpoint'), 1500);
   if (e.type === 'symbol') {
     burst(e.x, e.y, art.COLORS[e.kind], 40); shake = 8; aura = 40;
     progress.symbols = [...game.collected]; save();
-    toast(game.missing().length ? `You found the ${NAME[e.kind]}!` : `You found the ${NAME[e.kind]}! The portal is open`);
+    toast(tr(game.missing().length ? 'found' : 'foundOpen', tr(e.kind)));
   }
-  if (e.type === 'locked' && t - lockedAt > 150) { lockedAt = t; toast(!game.missing().length ? 'Defeat Bad Santa to open the portal' : `The portal is sealed. Missing: ${game.missing().map((k) => NAME[k]).join(', ')}`); }
+  if (e.type === 'locked' && t - lockedAt > 150) { lockedAt = t; toast(game.missing().length ? tr('sealed', game.missing().map((k) => tr(k)).join(', ')) : tr('sealedBoss')); }
   if (['hurt', 'respawn', 'symbol', 'checkpoint', 'die', 'heart'].includes(e.type)) hud();
   if (e.type === 'exit') levelDone();
 }
@@ -200,7 +195,7 @@ function update() {
   if (!game) { cam = Math.min(cam + 0.5, scene.width * TILE - vw); return; }
   for (const e of game.step(input)) { if (!game) break; handle(e); }
   if (!game) return;
-  for (const h of scene.hints) if (!hinted.has(h) && game.p.x > h.x * TILE && t > 0 && game.time > 100) { hinted.add(h); toast(h.text, 3800); }
+  for (const h of scene.hints) if (!hinted.has(h) && game.p.x > h.x * TILE && t > 0 && game.time > 100) { hinted.add(h); toast(tr(h.text), 3800); }
   const target = game.p.x + 7 - vw * 0.42 + game.p.dir * vw * 0.06;
   cam += (clampCam(target) - cam) * 0.09;
 }

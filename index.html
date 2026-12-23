@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#100e20">
-<title>The Grumpy Goblin's Gift</title>
+<title>Il regalo del Goblin</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,24 +13,24 @@
 <canvas id="game"></canvas>
 
 <div id="hud" hidden>
-  <div id="hearts" aria-label="Health"></div>
-  <div id="symbols" aria-label="Symbols found"></div>
+  <div id="hearts" aria-label="Energia"></div>
+  <div id="symbols" aria-label="Simboli trovati"></div>
 </div>
 <div id="toast" role="status"></div>
 
 <div id="controls" hidden>
   <div id="pad"><span data-dir="left"></span><span data-dir="right"></span></div>
-  <button id="start" aria-label="Start: pause and help">START</button>
+  <button id="start" aria-label="Start: pausa e menu">START</button>
   <div id="actions">
-    <button id="fire" aria-label="B: energy">B</button>
-    <button id="jump" aria-label="A: jump">A</button>
+    <button id="fire" aria-label="B: energia">B</button>
+    <button id="jump" aria-label="A: salto">A</button>
   </div>
   <div id="speaker" aria-hidden="true"></div>
 </div>
 
 <div id="crt"></div>
 <main id="overlay"></main>
-<noscript>JavaScript is required to play.</noscript>
+<noscript>Per giocare serve JavaScript.</noscript>
 <script type="module" src="game/main.js"></script>
 </body>
 </html>

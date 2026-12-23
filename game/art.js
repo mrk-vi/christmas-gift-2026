@@ -110,6 +110,8 @@ const lamp = (glass, core) => bake(['..TTT..', '.TTTTT.', `.${glass}${core}${cor
 const LAMP = { on: lamp('Y', 'H'), off: lamp('b', 'K') };
 
 export const ICON_URL = Object.fromEntries(SYMBOLS.map((k) => [k, ITEMS[k].toDataURL()]));
+const DEVICE = bake(['.sssssssss.', 'sWsssssssss', 'sKKKKKKKKKs', 'sKGGKGKGGKs', 'sKGKKKKKGKs', 'sKKKGGGKKKs', 'sKGKGGGKGKs', 'sKGKKKKKGKs', 'sKGGKGKGGKs', 'sKKKKKKKKKs', 'sssssssssss', 'ssRRsssYYss', 'ssRRsssYYss', 'sssssssssss', '.bbbbbbbbb.']);
+export const DEVICE_URL = DEVICE.toDataURL();
 export const HERO_URL = HERO.idle[1].toDataURL();
 
 // ---------- scenery ----------

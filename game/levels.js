@@ -1,3 +1,4 @@
+// Names and hints are keys of i18n.js.
 // Levels are built with small helpers, so there are no ASCII maps to align by hand.
 export const TILE = 24;
 export const ROWS = 12;
@@ -29,15 +30,15 @@ function build(id, name, width, theme, draw) {
 }
 
 export const LEVELS = [
-  build('valley', 'The Snowy Valley', 112, 'sunset', (b) => {
+  build('valley', 'valley', 112, 'sunset', (b) => {
     b.start(2, 9);
     b.ground(0, 19);
-    b.hint(2, 'Find the tree and the star, then reach the portal');
-    b.hint(9, 'A to jump. Press it again in mid-air!');
+    b.hint(2, 'hintFind1');
+    b.hint(9, 'hintJump');
     b.block(12, 9); b.flakes(7, 8, 3);
     b.block(16, 8, 2, 2); b.flakes(16, 6, 2);
     b.ground(22, 38); b.flakes(20, 7, 2);
-    b.hint(24, 'B to throw energy, or jump on enemies');
+    b.hint(24, 'hintFire');
     b.walker(30, 9, 4);
     b.plat(33, 7, 3); b.flakes(33, 6, 3);
     b.ground(41, 58, 9);
@@ -62,10 +63,10 @@ export const LEVELS = [
     b.exit(107, 9);
   }),
 
-  build('peaks', 'The Floating Peaks', 134, 'night', (b) => {
+  build('peaks', 'peaks', 134, 'night', (b) => {
     b.start(2, 9);
     b.ground(0, 12);
-    b.hint(2, 'Two symbols left: the bell and the gift');
+    b.hint(2, 'hintFind2');
     b.plat(14, 8, 3); b.plat(19, 7, 3); b.flakes(14, 7, 3); b.flakes(19, 6, 3);
     b.ground(24, 34);
     b.flyer(29, 7, 3);
@@ -96,7 +97,7 @@ export const LEVELS = [
     b.exit(129, 9);
   }),
 
-  build('lair', "Bad Santa's Lair", 28, 'lair', (b) => {
+  build('lair', 'lair', 28, 'lair', (b) => {
     // raised floor: keeps the fight clear of the touch buttons
     b.start(3, 7);
     b.ground(0, 27, 8);
