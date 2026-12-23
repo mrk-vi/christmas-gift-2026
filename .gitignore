@@ -1,0 +1,5 @@
+# Secrets: the key, the plaintext code and QR #2 must NEVER end up in the repo
+/private/
+.env*
+node_modules/
+.DS_Store
